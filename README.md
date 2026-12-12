@@ -143,7 +143,20 @@ It checks **protein and fat** against a profile; the full table a state reviewer
 - product-name and claim rules ("with chicken" vs "chicken flavour", "natural", "human grade")
 - the registration worksheet and renewal calendar across every state you sell into
 
-All of that is in [FeedDocket's 8 free tools](https://feeddocket.pages.dev/) — among them [the guaranteed analysis & calorie label generator](https://feeddocket.pages.dev/tools/guaranteed-analysis-generator), [the label claim and naming checker](https://feeddocket.pages.dev/tools/label-claim-checker), [the ingredient panel checker](https://feeddocket.pages.dev/tools/ingredient-panel-checker), [registration fee across all 51](https://feeddocket.pages.dev/tools/registration-fee-calculator) and [state renewal deadlines](https://feeddocket.pages.dev/tools/state-renewal-deadlines) — and in the app: all 51 jurisdictions with sources, an `.ics` renewal calendar, filed-mark records and printed reports for **$19/month** ([gumroad.com/l/feeddocket-pro](https://gjsdly.gumroad.com/l/feeddocket-pro)), or a **$39 one-time pack** for one product ([gumroad.com/l/feeddocket-pack](https://gjsdly.gumroad.com/l/feeddocket-pack)).
+All of that is in [FeedDocket's 8 free tools](https://feeddocket.pages.dev/) — each one no account and no card:
+
+| Free online tool | What it adds to this kit |
+|---|---|
+| [Guaranteed analysis & calorie label generator](https://feeddocket.pages.dev/tools/guaranteed-analysis-generator) | the printable guaranteed analysis block and the PF5 panel |
+| [Carbohydrate & calorie calculator](https://feeddocket.pages.dev/tools/pet-food-carb-calorie-calculator) | carbohydrate per 100 kcal and per cup, with the band |
+| [AAFCO PF5 label checker](https://feeddocket.pages.dev/tools/aafco-pf5-label-checker) | the full nutrient table, not just protein and fat |
+| [Label claim & naming checker](https://feeddocket.pages.dev/tools/label-claim-checker) | "with chicken" vs "chicken flavour", natural, human grade |
+| [Ingredient panel checker](https://feeddocket.pages.dev/tools/ingredient-panel-checker) | descending weight including water, split ingredients |
+| [Pet treat exemption checker](https://feeddocket.pages.dev/tools/pet-treat-exemption-checker) | whether a treat needs its own registration |
+| [Registration fee across all 51](https://feeddocket.pages.dev/tools/registration-fee-calculator) | what filing one product everywhere costs |
+| [State renewal deadlines](https://feeddocket.pages.dev/tools/state-renewal-deadlines) | every date, and the calendar file |
+
+The paid app carries the whole filing: all 51 jurisdictions with sources, an `.ics` renewal calendar, filed-mark records and printed reports for **$19/month** ([gumroad.com/l/feeddocket-pro](https://gjsdly.gumroad.com/l/feeddocket-pro)), or a **$39 one-time pack** for one product ([gumroad.com/l/feeddocket-pack](https://gjsdly.gumroad.com/l/feeddocket-pack)).
 
 ## Contributing
 
