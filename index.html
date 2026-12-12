@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet food dry matter, calorie &amp; carbohydrate calculator (AAFCO) + 51-state filing snapshot</title>
+<meta name="description" content="Free AAFCO calculator: guaranteed analysis to dry matter, Modified Atwater calories (kcal/kg, kcal/cup), carbohydrate by difference, and a check against the four AAFCO nutrient profiles — plus each US state's registration fee, renewal and PF5 status. No account.">
+<style>
+  :root { --ink:#12161c; --muted:#5c6673; --line:#dfe4ea; --bg:#f7f8fa; --card:#fff;
+          --accent:#1f6feb; --good:#0b6b3a; --warn:#8a5300; --warn-bg:#fff6e0; --bad:#a4262c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+         color:var(--ink); background:var(--bg); }
+  header, footer { max-width:1080px; margin:0 auto; padding:26px 20px 6px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; letter-spacing:-.01em; }
+  .lede { color:var(--muted); margin:0; max-width:64ch; }
+  .stamp { font-size:.8rem; color:var(--muted); margin-top:8px; }
+  main { max-width:1080px; margin:0 auto; padding:14px 20px 40px; display:grid;
+         grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:20px; align-items:start; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  h2 { font-size:1rem; margin:0 0 12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  fieldset { border:0; padding:0; margin:0 0 14px; }
+  legend { font-weight:600; font-size:.85rem; padding-bottom:6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; padding:8px 10px; font-size:.95rem; border:1px solid var(--line);
+                  border-radius:8px; background:#fff; color:var(--ink); font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .presets button { font-size:.78rem; padding:6px 10px; border-radius:999px; border:1px solid var(--line);
+                    background:#fff; cursor:pointer; }
+  .presets button:hover { border-color:var(--accent); color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 0; font-size:.9rem; border-bottom:1px solid #eef1f4; }
+  th { color:var(--muted); font-weight:500; }
+  td.num, th.num { text-align:right; }
+  tr.strong td { font-weight:600; }
+  .big { font-size:1.6rem; font-weight:700; letter-spacing:-.02em; }
+  .kicker { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0; }
+  .ok { color:var(--good); font-weight:600; }
+  .below { color:var(--bad); font-weight:600; }
+  .note { font-size:.8rem; color:var(--muted); margin:8px 0 0; }
+  .warn { background:var(--warn-bg); color:var(--warn); border-radius:8px; padding:8px 10px;
+          font-size:.82rem; margin-top:10px; }
+  .warn p { margin:0 0 4px; } .warn p:last-child { margin:0; }
+  .cta { margin-top:14px; padding:12px 20px; border-radius:10px; border:1px solid var(--line);
+         background:#f2f6ff; font-size:.86rem; }
+  .cta a { color:var(--accent); font-weight:600; }
+  .states { margin-top:20px; }
+  .states input { max-width:260px; margin-bottom:10px; }
+  .states .scroll { max-height:340px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .states table th { position:sticky; top:0; background:#fff; }
+  footer { color:var(--muted); font-size:.82rem; padding-bottom:40px; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pet food dry matter, calories &amp; carbohydrate</h1>
+  <p class="lede">Type the guaranteed analysis a label carries. Get the dry matter basis an AAFCO profile is stated in, Modified Atwater calories (kcal/kg and kcal/cup), carbohydrate by difference, and whether the formula clears the profile. Then check what the state you are shipping into wants.</p>
+  <p class="stamp">AAFCO Dog and Cat Food Nutrient Profiles, 2016 revision · calculated values, not a lab analysis · runs in this page, stores nothing.</p>
+</header>
+
+<main>
+  <section>
+    <h2>The analysis</h2>
+    <div class="presets" id="presets"></div>
+    <fieldset>
+      <legend>Guaranteed analysis</legend>
+      <div class="row">
+        <div><label for="protein">Crude protein (min), %</label><input id="protein" type="number" step="0.1" min="0" value="26"></div>
+        <div><label for="fat">Crude fat (min), %</label><input id="fat" type="number" step="0.1" min="0" value="15"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="fiber">Crude fiber (max), %</label><input id="fiber" type="number" step="0.1" min="0" value="3"></div>
+        <div><label for="moisture">Moisture (max), %</label><input id="moisture" type="number" step="0.1" min="0" value="10"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="ash">Crude ash (max), % (optional)</label><input id="ash" type="number" step="0.1" min="0" value="7"></div>
+        <div><label for="basis">What you typed is…</label><select id="basis">
+          <option value="as_fed" selected>as fed (with the water)</option>
+          <option value="dry_matter">already on a dry matter basis</option>
+        </select></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Label and profile</legend>
+      <div class="row">
+        <div><label for="profile">AAFCO profile</label><select id="profile">
+          <option value="dog_adult" selected>Dog, adult maintenance</option>
+          <option value="dog_growth">Dog, growth and reproduction</option>
+          <option value="cat_adult">Cat, adult maintenance</option>
+          <option value="cat_growth">Cat, growth and reproduction</option>
+        </select></div>
+        <div><label for="margin">Label rounding pad, %</label><input id="margin" type="number" step="0.1" min="0" value="0"></div>
+      </div>
+      <div class="row3" style="margin-top:10px">
+        <div><label for="unit">Household measure</label><select id="unit">
+          <option value="cup" selected>cup</option><option value="can">can</option>
+          <option value="treat">treat</option><option value="piece">piece</option>
+        </select></div>
+        <div><label for="unitGrams">Grams in one</label><input id="unitGrams" type="number" step="1" min="0" value="110"></div>
+        <div><label>&nbsp;</label><p class="note" id="factor">—</p></div>
+      </div>
+    </fieldset>
+    <p class="note">Without ash, carbohydrate and calories are computed as if ash were 0% — flagged, never silently filled in.</p>
+  </section>
+
+  <section>
+    <h2>On a dry matter basis</h2>
+    <table id="dmTable"></table>
+    <div id="warnings"></div>
+
+    <h2 style="margin-top:22px">Calories</h2>
+    <p class="kicker">Modified Atwater (AAFCO PF9), calculated</p>
+    <p class="big" id="kcal">—</p>
+    <table id="energyTable"></table>
+
+    <h2 style="margin-top:22px">Carbohydrate</h2>
+    <table id="carbTable"></table>
+
+    <h2 style="margin-top:22px">AAFCO profile check</h2>
+    <p class="kicker" id="profileLabel">—</p>
+    <table id="profileTable"></table>
+    <p class="note" id="profileVerdict"></p>
+
+    <div class="cta">
+      <a href="https://feeddocket.pages.dev/tools/guaranteed-analysis-generator">The label generator</a> prints this analysis as a guaranteed analysis block and a PF5 panel. The other free tools — <a href="https://feeddocket.pages.dev/tools/label-claim-checker">product naming and claims</a>, <a href="https://feeddocket.pages.dev/tools/ingredient-panel-checker">ingredient panel</a>, <a href="https://feeddocket.pages.dev/tools/registration-fee-calculator">registration cost across all 51</a> — and the full app for <strong>$19/month</strong> (or a <strong>$39 one-time pack</strong> for one product) are at <a href="https://feeddocket.pages.dev/">feeddocket.pages.dev</a>.
+    </div>
+  </section>
+</main>
+
+<section class="states" style="max-width:1080px;margin:0 auto 20px;">
+  <h2>51-state filing snapshot</h2>
+  <p class="note" style="margin-top:-6px;margin-bottom:10px;">Registration model, product fee, firm licence fee, renewal deadline and AAFCO PF5 status, as published by each state agency on the date shown in the data file. Full records, notes and source URLs are in <a href="state_rules.json">state_rules.json</a> and <a href="state_rules.csv">state_rules.csv</a>.</p>
+  <input id="stateFilter" type="search" placeholder="Filter: TX, Texas, per-brand…">
+  <div class="scroll">
+    <table id="stateTable"></table>
+  </div>
+</section>
+
+<footer>
+  <p>Calculated, not measured: a laboratory analysis supersedes every figure here. AAFCO profiles set minimums for protein and fat only in this tool; the full nutrient table a label is checked against has 30-odd lines. Registration rules change — confirm on the state agency's page before you file. Sources are in each record's <code>official_url</code>.</p>
+</footer>
+
+<script>
+/* BEGIN STATES */
+const STATES = {"checked_at":"2026-12-06","rows":[["AK","Alaska","No feed or pet food registration",null,null,null,"unverified"],["AL","Alabama","Firm licence + product registration (small packages only)",50,45,"01-01","mandatory"],["AR","Arkansas","Facility licence only, no product registration",null,10,"12-31","unverified"],["AZ","Arizona","Facility licence only, no product registration",null,10,"06-30","unverified"],["CA","California","Facility licence or registration only, no product registration",null,190,null,"unverified"],["CO","Colorado","Company registration + small-package product registration",25,75,"02-01","unverified"],["CT","Connecticut","Per-product registration + facility registration",80,null,"12-31","unverified"],["DC","District of Columbia","No enacted feed or pet food registration",null,null,null,"unverified"],["DE","Delaware","Per-brand registration, no firm licence",100,null,"12-31","unverified"],["FL","Florida","Master registration per distributor, tonnage-banded, no product registration",null,40,"06-30","unverified"],["GA","Georgia","Firm licence (tonnage-banded) + small-package registration",40,75,"01-01","unverified"],["HI","Hawaii","Pet food exempt from commercial feed registration",null,null,null,"unverified"],["IA","Iowa","Firm licence + product registration (small packages only)",50,20,"01-01","unverified"],["ID","Idaho","Per-product registration, no firm licence",40,null,"10-31","discretionary"],["IL","Illinois","Firm licence + small-package registration + inspection fee",90,30,"01-01","unverified"],["IN","Indiana","Firm licence + product registration (small packages only)",50,50,"01-01","discretionary"],["KS","Kansas","Firm licence + product registration (small packages only)",25,10,"07-01","unverified"],["KY","Kentucky","Per-product registration, no firm licence",50,null,"07-01","mandatory"],["LA","Louisiana","Company registration + per-label registration (optional specialty fee)",10,40,"06-30","unverified"],["MA","Massachusetts","Per-product registration, no firm licence, no tonnage fee",100,null,"12-31","unverified"],["MD","Maryland","Per-brand registration, no firm licence, no tonnage fee",50,null,"04-30","unverified"],["ME","Maine","Per-product registration, no firm licence",100,null,"12-31","unverified"],["MI","Michigan","Facility licence, no product registration (labels pre-approved)",null,100,"07-01","unverified"],["MN","Minnesota","Firm licence + product registration (small packages only)",100,75,"06-30","unverified"],["MO","Missouri","Firm licence + product registration (small packages only)",90,35,"01-01","unverified"],["MS","Mississippi","Facility registration + product registration under 10 lb",25,100,"01-01","unverified"],["MT","Montana","Per-product registration (pet food only) + feed licence for manufacturers",50,75,"01-01","unverified"],["NC","North Carolina","Per-product registration, no firm licence",40,null,"01-01","unverified"],["ND","North Dakota","Per-product registration, no manufacturer licence for pet food",100,null,"01-31","mandatory"],["NE","Nebraska","Firm licence + product registration (small packages only)",25,15,"12-31","unverified"],["NH","New Hampshire","Per-product registration, no firm licence",120,null,"12-31","unverified"],["NJ","New Jersey","Facility registration only, no product registration",null,250,"01-01","unverified"],["NM","New Mexico","Per-product registration + small-package inspection fee",2,null,"12-31","unverified"],["NV","Nevada","Facility licence only, no product registration",null,75,"12-31","unverified"],["NY","New York","Per-brand registration, no firm licence",100,null,"12-31","unverified"],["OH","Ohio","Firm registration only, no product registration",null,50,"02-01","discretionary"],["OK","Oklahoma","Firm licence only, no product registration",null,50,"07-01","mandatory"],["OR","Oregon","Dog and cat food exempt from the commercial feed law",null,null,null,"unverified"],["PA","Pennsylvania","Licence per guarantor + PA facility, no product registration",null,25,"01-01","discretionary"],["RI","Rhode Island","Per-brand registration, no firm licence",60,null,"12-31","unverified"],["SC","South Carolina","Per-product registration, no firm licence, no tonnage fee",20,null,"01-01","unverified"],["SD","South Dakota","Firm licence + small-package registration",99,50,"01-31","unverified"],["TN","Tennessee","Facility licence only, no product registration",null,50,"07-01","unverified"],["TX","Texas","Facility licence + product registration (small packages only)",50,75,"09-01","unverified"],["UT","Utah","Per-brand registration, no firm licence",75,null,"12-31","unverified"],["VA","Virginia","Firm licence + product registration (small packages)",50,50,"01-01","unverified"],["VT","Vermont","Per-product registration, no firm licence",105,null,"03-31","unverified"],["WA","Washington","Per-product registration, two-year cycles",90,null,"07-01","mandatory"],["WI","Wisconsin","Licence per premises, no product registration",null,25,"02-28","unverified"],["WV","West Virginia","Product registration by package size, no firm permit (pet food only)",75,null,"12-31","unverified"],["WY","Wyoming","Per-product registration, no firm licence",40,null,"12-31","unverified"]]};
+/* END STATES */
+
+const ATWATER = { protein: 3.5, fat: 8.5, nfe: 3.5 };
+const PROFILES = {
+  dog_adult:  { label: "Dog, adult maintenance", dm: { protein: 18, fat: 5.5 }, per1000: { protein: 45, fat: 13.8 }, adequacy: "maintenance" },
+  dog_growth: { label: "Dog, growth and reproduction", dm: { protein: 22.5, fat: 8.5 }, per1000: { protein: 56.3, fat: 21.3 }, adequacy: "growth" },
+  cat_adult:  { label: "Cat, adult maintenance", dm: { protein: 26, fat: 9 }, per1000: { protein: 65, fat: 22.5 }, adequacy: "maintenance" },
+  cat_growth: { label: "Cat, growth and reproduction", dm: { protein: 30, fat: 9 }, per1000: { protein: 75, fat: 22.5 }, adequacy: "growth" }
+};
+const PRESETS = {
+  "Dry kibble": { protein: 26, fat: 15, fiber: 3, moisture: 10, ash: 7, profile: "dog_adult", unit: "cup", unitGrams: 110 },
+  "Wet food, can": { protein: 9, fat: 6, fiber: 0.7, moisture: 78, ash: 2, profile: "dog_adult", unit: "can", unitGrams: 85 },
+  "Grain-free dry": { protein: 32, fat: 18, fiber: 5, moisture: 10, ash: 8, profile: "dog_adult", unit: "cup", unitGrams: 110 },
+  "High-fibre weight": { protein: 25, fat: 9, fiber: 10, moisture: 10, ash: 7, profile: "dog_adult", unit: "cup", unitGrams: 95 },
+  "Home-cooked batch": { protein: 10, fat: 5, fiber: 1, moisture: 72, ash: 1.5, profile: "dog_adult", unit: "cup", unitGrams: 150 }
+};
+
+const $ = (id) => document.getElementById(id);
+const roundHalfUp = (v, step) => Math.round(Math.floor(v / step + 0.5 + 1e-9) * step * 1e6) / 1e6;
+const pct = (v, d = 1) => (v === null || v === undefined || !isFinite(v)) ? "—" : v.toFixed(d) + "%";
+const num = (v, d = 1) => (v === null || v === undefined || !isFinite(v)) ? "—" : v.toFixed(d);
+const trim = (v, d = 2) => { if (v === null || !isFinite(v)) return "—"; const t = v.toFixed(d); return t.includes(".") ? t.replace(/0+$/, "").replace(/\.$/, "") : t; };
+const numOf = (el, fb) => { const v = parseFloat(el.value); return isFinite(v) ? v : fb; };
+
+/* The arithmetic, as plain values so it can be driven from a test. */
+function analyse(v) {
+  const moisture = Number(v.moisture);
+  const ashMissing = v.ash === null || v.ash === undefined || v.ash === "" || !isFinite(Number(v.ash));
+  const ash = ashMissing ? 0 : Number(v.ash);
+  const errors = [];
+  if (!isFinite(moisture) || moisture < 0 || moisture >= 100) errors.push("moisture must be at least 0 and below 100");
+  ["protein", "fat", "fiber"].forEach((k) => {
+    const x = Number(v[k]);
+    if (!isFinite(x) || x < 0 || x > 100) errors.push(k + " must be between 0 and 100");
+  });
+  if (errors.length) return { ok: false, errors };
+
+  const factor = (100 - moisture) / 100;
+  const basis = v.basis === "dry_matter" ? "dry_matter" : "as_fed";
+  const raw = { protein: Number(v.protein), fat: Number(v.fat), crude_fiber: Number(v.fiber), ash };
+  const asFed = {}, dry = {};
+  ["protein", "fat", "crude_fiber", "ash"].forEach((k) => {
+    if (basis === "dry_matter") { asFed[k] = roundHalfUp(raw[k] * factor, 0.01); dry[k] = raw[k]; }
+    else { asFed[k] = raw[k]; dry[k] = roundHalfUp(raw[k] / factor, 0.001); }
+  });
+  const nfe = 100 - (asFed.protein + asFed.fat + asFed.crude_fiber + moisture + asFed.ash);
+  if (nfe < -1e-9) return { ok: false, errors: ["protein, fat, fiber, moisture and ash add up to more than 100%: carbohydrate by difference would be " + nfe.toFixed(1) + "%"] };
+  const nfeClean = Math.max(0, nfe);
+  dry.nfe = roundHalfUp(nfeClean / factor, 0.001);
+
+  const kcal100 = ATWATER.protein * asFed.protein + ATWATER.fat * asFed.fat + ATWATER.nfe * nfeClean;
+  const kcalKg = roundHalfUp(kcal100 * 10, 10);
+  const kcalKgDm = roundHalfUp(kcal100 * 10 / factor, 10);
+  const grams = v.unitGrams > 0 ? Number(v.unitGrams) : null;
+  const kcalUnit = grams ? roundHalfUp(kcal100 * 10 * grams / 1000, 1) : null;
+
+  const profile = PROFILES[v.profile] || PROFILES.dog_adult;
+  const checks = ["protein", "fat"].map((nutrient) => {
+    const actualDm = dry[nutrient];
+    const actualPer1000 = actualDm * 10000 / kcalKgDm;
+    const fromEnergy = profile.per1000[nutrient] * kcalKgDm / 10000;
+    const required = Math.max(profile.dm[nutrient], fromEnergy);
+    return {
+      nutrient, actualDm: roundHalfUp(actualDm, 0.1), actualPer1000: roundHalfUp(actualPer1000, 0.1),
+      required: roundHalfUp(required, 0.1), profileDm: profile.dm[nutrient], profilePer1000: profile.per1000[nutrient],
+      binding: roundHalfUp(fromEnergy, 0.1) > profile.dm[nutrient] + 1e-9 ? "energy" : "dry_matter",
+      pass: actualDm + 1e-9 >= required, margin: roundHalfUp(actualDm - required, 0.1)
+    };
+  });
+  const share = kcal100 > 0 ? ATWATER.nfe * nfeClean / kcal100 * 100 : 0;
+  const band = share <= 15 ? "very low" : share <= 30 ? "low" : share <= 45 ? "moderate" : share <= 60 ? "high" : "very high";
+
+  return {
+    ok: true, errors: [], factor, basis,
+    asFed: { protein: roundHalfUp(asFed.protein, 0.01), fat: roundHalfUp(asFed.fat, 0.01), crude_fiber: roundHalfUp(asFed.crude_fiber, 0.01), ash: roundHalfUp(asFed.ash, 0.01) },
+    dry, moisture, ashMissing,
+    energy: {
+      kcal100: roundHalfUp(kcal100, 1), kcalKg, kcalKgDm, kcalUnit, grams,
+      steps: { protein: roundHalfUp(ATWATER.protein * asFed.protein, 0.01), fat: roundHalfUp(ATWATER.fat * asFed.fat, 0.01), carbohydrate: roundHalfUp(ATWATER.nfe * nfeClean, 0.01) }
+    },
+    carb: {
+      asFed: roundHalfUp(nfeClean, 0.01), dry: roundHalfUp(dry.nfe, 0.001),
+      gPer100kcal: kcal100 ? roundHalfUp(nfeClean / kcal100 * 100, 0.1) : null,
+      gPer1000kcal: kcal100 ? roundHalfUp(nfeClean / kcal100 * 1000, 1) : null,
+      share: roundHalfUp(share, 0.01), band,
+      totalMax: roundHalfUp(nfeClean + asFed.crude_fiber, 0.1) + Number(v.margin || 0)
+    },
+    shares: {
+      protein: kcal100 ? roundHalfUp(ATWATER.protein * asFed.protein / kcal100 * 100, 0.01) : null,
+      fat: kcal100 ? roundHalfUp(ATWATER.fat * asFed.fat / kcal100 * 100, 0.01) : null,
+      carbohydrate: roundHalfUp(share, 0.01)
+    },
+    profile: { key: v.profile || "dog_adult", label: profile.label, adequacy: profile.adequacy, checks, pass: checks.every((c) => c.pass) },
+    warnings: ashMissing ? ["ash was not supplied, so carbohydrate and calories are computed as if ash were 0% — an estimate that reads high, not a measured figure"] : []
+  };
+}
+
+function readInputs() {
+  return {
+    protein: numOf($("protein"), NaN), fat: numOf($("fat"), NaN), fiber: numOf($("fiber"), NaN),
+    moisture: numOf($("moisture"), NaN), ash: $("ash").value === "" ? null : numOf($("ash"), NaN),
+    basis: $("basis").value, profile: $("profile").value, unit: $("unit").value,
+    unitGrams: numOf($("unitGrams"), null), margin: numOf($("margin"), 0)
+  };
+}
+
+function render() {
+  const inputs = readInputs();
+  const r = analyse(inputs);
+  if (!r.ok) {
+    $("dmTable").innerHTML = "<tr><td class='below'>" + r.errors.join(". ") + "</td></tr>";
+    $("energyTable").innerHTML = ""; $("carbTable").innerHTML = ""; $("profileTable").innerHTML = "";
+    $("kcal").textContent = "—"; $("warnings").innerHTML = ""; $("profileVerdict").textContent = "";
+    $("factor").textContent = "—";
+    return;
+  }
+  $("factor").textContent = pct(r.factor * 100) + " dry matter";
+
+  $("dmTable").innerHTML = "<thead><tr><th>Nutrient</th><th class='num'>As fed</th><th class='num'>Dry matter</th></tr></thead><tbody>"
+    + [["Protein", r.asFed.protein, r.dry.protein], ["Fat", r.asFed.fat, r.dry.fat],
+       ["Crude fiber", r.asFed.crude_fiber, r.dry.crude_fiber],
+       ["Ash", r.ashMissing ? null : r.asFed.ash, r.ashMissing ? null : r.dry.ash],
+       ["Carbohydrate (NFE)", r.carb.asFed, r.carb.dry]]
+      .map(([label, asFed, dry]) => "<tr><td>" + label + "</td><td class='num'>" + pct(asFed) + "</td><td class='num'>" + pct(dry) + "</td></tr>").join("")
+    + "<tr><td>Moisture</td><td class='num'>" + pct(r.moisture) + "</td><td class='num'>—</td></tr></tbody>";
+
+  $("warnings").innerHTML = r.warnings.length ? "<div class='warn'>" + r.warnings.map((w) => "<p>" + w + "</p>").join("") + "</div>" : "";
+
+  $("kcal").textContent = num(r.energy.kcalKg, 0) + " kcal/kg";
+  $("energyTable").innerHTML = "<thead><tr><th>Measure</th><th class='num'>Value</th></tr></thead><tbody>"
+    + "<tr><td>As fed</td><td class='num'>" + num(r.energy.kcal100, 1) + " kcal/100 g</td></tr>"
+    + "<tr class='strong'><td>As fed</td><td class='num'>" + num(r.energy.kcalKg, 0) + " kcal/kg</td></tr>"
+    + "<tr><td>On a dry matter basis</td><td class='num'>" + num(r.energy.kcalKgDm, 0) + " kcal/kg</td></tr>"
+    + (r.energy.kcalUnit !== null ? "<tr><td>Per " + inputs.unit + "</td><td class='num'>" + num(r.energy.kcalUnit, 0) + " kcal</td></tr>" : "")
+    + "<tr><td>From, per 100 g</td><td class='num'>" + trim(r.energy.steps.protein) + " + " + trim(r.energy.steps.fat) + " + " + trim(r.energy.steps.carbohydrate) + " kcal</td></tr>"
+    + "</tbody>";
+
+  $("carbTable").innerHTML = "<thead><tr><th>Carbohydrate (NFE)</th><th class='num'>Value</th></tr></thead><tbody>"
+    + "<tr><td>As fed</td><td class='num'>" + pct(r.carb.asFed) + "</td></tr>"
+    + "<tr><td>Dry matter</td><td class='num'>" + pct(r.carb.dry) + "</td></tr>"
+    + "<tr><td>Per 100 kcal</td><td class='num'>" + num(r.carb.gPer100kcal, 1) + " g</td></tr>"
+    + "<tr><td>Per 1,000 kcal</td><td class='num'>" + num(r.carb.gPer1000kcal, 0) + " g</td></tr>"
+    + "<tr><td>Share of calories</td><td class='num'>" + pct(r.carb.share) + " — " + r.carb.band + "</td></tr>"
+    + "<tr class='strong'><td>Total carbohydrate max (PF5)</td><td class='num'>" + pct(r.carb.totalMax) + "</td></tr></tbody>";
+
+  $("profileLabel").textContent = r.profile.label;
+  $("profileTable").innerHTML = "<thead><tr><th>Nutrient</th><th class='num'>Actual DM</th><th class='num'>Per 1,000 kcal</th><th class='num'>Required DM</th><th>Binding</th><th>Result</th></tr></thead><tbody>"
+    + r.profile.checks.map((c) => "<tr><td>" + c.nutrient + "</td><td class='num'>" + pct(c.actualDm) + "</td><td class='num'>"
+        + num(c.actualPer1000, 1) + " g</td><td class='num'>" + pct(c.required) + "</td><td>" + c.binding.replace("_", " ") + "</td><td class='"
+        + (c.pass ? "ok'>meets it" : "below'>below") + "</td></tr>").join("") + "</tbody>";
+  $("profileVerdict").textContent = r.profile.pass
+    ? "The formula meets the " + r.profile.label + " minimums (a " + r.profile.adequacy + " claim)."
+    : "Below a minimum: the label may only say \"intended for intermittent or supplemental feeding\".";
+}
+
+function renderStates(filter) {
+  const needle = (filter || "").toLowerCase();
+  const rows = STATES.rows.filter((r) => !needle || (r[0] + " " + r[1] + " " + r[2]).toLowerCase().includes(needle));
+  $("stateTable").innerHTML = "<thead><tr><th>State</th><th>Registration</th><th class='num'>Product fee</th><th class='num'>Licence</th><th>Renewal</th><th>PF5</th></tr></thead><tbody>"
+    + rows.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[2] + "</td><td class='num'>" + (r[3] === null ? "—" : "$" + r[3]) + "</td><td class='num'>"
+        + (r[4] === null ? "—" : "$" + r[4]) + "</td><td>" + (r[5] || "—") + "</td><td>" + (r[6] || "—") + "</td></tr>").join("")
+    + "</tbody>";
+}
+
+function init() {
+  $("presets").innerHTML = Object.keys(PRESETS).map((name) => "<button type='button' data-preset='" + name + "'>" + name + "</button>").join("");
+  $("presets").addEventListener("click", (event) => {
+    const name = event.target.getAttribute("data-preset");
+    if (!name) return;
+    const p = PRESETS[name];
+    $("protein").value = p.protein; $("fat").value = p.fat; $("fiber").value = p.fiber;
+    $("moisture").value = p.moisture; $("ash").value = p.ash; $("profile").value = p.profile;
+    $("unit").value = p.unit; $("unitGrams").value = p.unitGrams; $("margin").value = 0;
+    $("basis").value = "as_fed";
+    render();
+  });
+  document.querySelectorAll("main input, main select").forEach((el) => {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  $("stateFilter").addEventListener("input", (event) => renderStates(event.target.value));
+  render();
+  renderStates("");
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
